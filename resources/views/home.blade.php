@@ -13,13 +13,13 @@
                         <p class="card-subtitle mb-3">Ringkasan Operasional Hari Ini</p>
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <div>
-                                <h4 class="text-primary mb-0">Rp 4.5 Juta</h4>
-                                <p class="mb-0">Pendapatan Hari Ini</p>
+                                <h4 class="text-primary mb-0">Rp {{ number_format($income_month, 0, ',', '.') }}</h4>
+                                <p class="mb-0">Pendapatan Bulan Ini</p>
                             </div>
                             <img src="{{ asset('assets/img/illustrations/trophy.png') }}"
                                 class="position-absolute bottom-0 end-0 me-4" height="100" alt="Ringkasan Pendapatan" />
                         </div>
-                        <a href="javascript:;" class="btn btn-sm btn-primary">Lihat Detail</a>
+                        <a href="javascript:;" class="btn btn-sm btn-primary">Lihat Laporan</a>
                     </div>
                 </div>
             </div>
@@ -29,14 +29,14 @@
                         <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                             <div class="avatar">
                                 <div class="avatar-initial bg-label-success rounded-3">
-                                    <i class="ri-user-line ri-24px"></i>
+                                    <i class="ri-car-line ri-24px"></i>
                                 </div>
                             </div>
                         </div>
                         <div class="card-info mt-5">
-                            <h5 class="mb-1">25</h5>
-                            <p>Total User</p>
-                            <div class="badge bg-label-secondary rounded-pill">Aktif</div>
+                            <h5 class="mb-1">{{ $available_vehicle }}</h5>
+                            <p>Armada Tersedia</p>
+                            <div class="badge bg-label-secondary rounded-pill">Dari {{ $total_vehicle }}</div>
                         </div>
                     </div>
                 </div>
@@ -47,14 +47,14 @@
                         <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                             <div class="avatar">
                                 <div class="avatar-initial bg-label-primary rounded-3">
-                                    <i class="ri-file-list-3-line ri-24px"></i>
+                                    <i class="ri-calendar-check-line ri-24px"></i>
                                 </div>
                             </div>
                         </div>
                         <div class="card-info mt-5">
-                            <h5 class="mb-1">150</h5>
-                            <p>Total Transaksi</p>
-                            <div class="badge bg-label-secondary rounded-pill">Hari Ini</div>
+                            <h5 class="mb-1">{{ $active_booking }}</h5>
+                            <p>Sewa Aktif</p>
+                            <div class="badge bg-label-secondary rounded-pill">Booking</div>
                         </div>
                     </div>
                 </div>
@@ -65,14 +65,14 @@
                         <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                             <div class="avatar">
                                 <div class="avatar-initial bg-label-info rounded-3">
-                                    <i class="ri-shield-user-line ri-24px"></i>
+                                    <i class="ri-tools-line ri-24px"></i>
                                 </div>
                             </div>
                         </div>
                         <div class="card-info mt-5">
-                            <h5 class="mb-1">12</h5>
-                            <p>Log Aktivitas</p>
-                            <div class="badge bg-label-secondary rounded-pill">Menit Terakhir</div>
+                            <h5 class="mb-1">{{ $maintenance_vehicle }}</h5>
+                            <p>Maintenance</p>
+                            <div class="badge bg-label-secondary rounded-pill">Kendaraan</div>
                         </div>
                     </div>
                 </div>
@@ -83,7 +83,7 @@
             <div class="col-lg-8 col-12">
                 <div class="card h-100">
                     <div class="card-header d-flex align-items-center justify-content-between">
-                        <h5 class="card-title m-0 me-2">Data Terbaru</h5>
+                        <h5 class="card-title m-0 me-2">Aktivitas Rental Terbaru</h5>
                         <div class="dropdown">
                             <button class="btn btn-text-secondary rounded-pill text-muted border-0 p-1" type="button"
                                 id="upcomingBookingsDropdown" data-bs-toggle="dropdown" aria-haspopup="true"
@@ -99,37 +99,33 @@
                         <table class="table table-striped table-border-bottom-0">
                             <thead>
                                 <tr>
-                                    <th>User</th>
-                                    <th>Aktivitas</th>
-                                    <th>Waktu</th>
+                                    <th>Pelanggan</th>
+                                    <th>Kendaraan</th>
+                                    <th>Tanggal Sewa</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody>
+                                @forelse($recent_bookings as $booking)
                                 <tr>
-                                    <td>Andi Pratama</td>
-                                    <td>Login ke Sistem</td>
-                                    <td>2 Menit yang lalu</td>
-                                    <td><span class="badge bg-label-success">Selesai</span></td>
+                                    <td>{{ $booking->customer->name }}</td>
+                                    <td>{{ $booking->vehicle->brand }} {{ $booking->vehicle->type }}</td>
+                                    <td>{{ $booking->start_date->format('d M Y') }}</td>
+                                    <td>
+                                        @if($booking->status == 'active')
+                                            <span class="badge bg-label-primary">Dalam Sewa</span>
+                                        @elseif($booking->status == 'completed')
+                                            <span class="badge bg-label-success">Selesai</span>
+                                        @else
+                                            <span class="badge bg-label-warning">{{ ucwords($booking->status) }}</span>
+                                        @endif
+                                    </td>
                                 </tr>
+                                @empty
                                 <tr>
-                                    <td>Budi Santoso</td>
-                                    <td>Menambah Data Produk</td>
-                                    <td>10 Menit yang lalu</td>
-                                    <td><span class="badge bg-label-success">Selesai</span></td>
+                                    <td colspan="4" class="text-center">Belum ada aktivitas rental.</td>
                                 </tr>
-                                <tr>
-                                    <td>Citra Dewi</td>
-                                    <td>Mengubah Profil</td>
-                                    <td>1 Jam yang lalu</td>
-                                    <td><span class="badge bg-label-success">Selesai</span></td>
-                                </tr>
-                                <tr>
-                                    <td>Doni Kusuma</td>
-                                    <td>Gagal Login</td>
-                                    <td>2 Jam yang lalu</td>
-                                    <td><span class="badge bg-label-danger">Gagal</span></td>
-                                </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>

@@ -64,14 +64,3 @@ class PermissionSeeder extends Seeder
         if ($userStaff) $userStaff->assignRole($roleStaff);
     }
 }
-        }
-
-        // create roles and assign existing permissions
-        $role1 = Role::create(['name' => 'SUPERADMIN']);
-
-        $role2 = Role::create(['name' => 'ADMIN']);
-
-        $user = User::find(1);
-        $user->assignRole($role1);
-    }
-}

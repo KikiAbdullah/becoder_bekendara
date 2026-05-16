@@ -19,10 +19,40 @@ Route::group(['middleware' => ['auth']], function () {
     Route::group(['middleware' => ['two_factor']], function () {
         Route::get('/', 'AppController@index')->name('siteurl');
 
+// Bekendara Modules
+Route::resource('armada', 'VehicleController');
+Route::resource('pelanggan', 'CustomerController');
+Route::resource('maintenance', 'MaintenanceController');
+
+Route::group(['prefix' => 'booking', 'as' => 'booking.'], function () {
+    Route::get('/', 'BookingController@index')->name('index');
+    Route::get('/create', 'BookingController@create')->name('create');
+    Route::post('/store', 'BookingController@store')->name('store');
+    Route::get('/{id}', 'BookingController@show')->name('show');
+    Route::get('/{id}/edit', 'BookingController@edit')->name('edit');
+    Route::put('/{id}', 'BookingController@update')->name('update');
+    Route::delete('/{id}', 'BookingController@destroy')->name('destroy');
+    Route::get('/{id}/invoice', 'BookingController@invoice')->name('invoice');
+    Route::post('/{id}/extend', 'BookingController@extend')->name('extend');
+    Route::post('/pickup/{id}', 'BookingController@pickup')->name('pickup');
+    Route::post('/return/{id}', 'BookingController@return')->name('return');
+});
+
         // ===========================================
         // USER SETUP (existing)
         // ===========================================
-        Route::group(['prefix' => 'user-setup', 'as' => 'user-setup.'], function () {
+        // Reports
+Route::group(['prefix' => 'report', 'as' => 'report.'], function () {
+    Route::get('/finance', 'ReportController@finance')->name('finance');
+    Route::get('/vehicle', 'ReportController@vehicle')->name('vehicle');
+    Route::get('/maintenance', 'ReportController@maintenance')->name('maintenance');
+});
+
+// Settings
+Route::get('/settings', 'SettingController@index')->name('settings.index');
+Route::post('/settings', 'SettingController@store')->name('settings.store');
+
+Route::group(['prefix' => 'user-setup', 'as' => 'user-setup.'], function () {
             // PERMISSIONS
             Route::group(['prefix' => 'permission', 'as' => 'permission.', 'middleware' => 'can:permissions_view'], function () {
                 Route::get('get-data', 'PermissionController@ajaxData')->name('get-data');

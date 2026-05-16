@@ -17,10 +17,15 @@ trait CrudTrait {
 	 */
 	public function index(Request $request)
 	{
+        if ($request->ajax() || $request->is_ajax) {
+            return method_exists($this, 'ajaxData') ? $this->ajaxData() : null;
+        }
+
     	$view  = [
     		'title'			=> $this->title,
     		'subtitle'		=> $this->subtitle,
 			'folder'		=> $this->folder ?? '',
+            'generateFolderName' => $this->generateFolderName(),
     		'items'			=> method_exists($this, 'ajaxData') ? null : $this->indexData($this->withTrashed),
     		'url'			=> array_merge(['store' => $this->generateUrl('store'),'edit' => $this->generateUrl('edit'),'destroy' => $this->generateUrl('destroy'), 'foto' => $this->generateUrl('foto')], $this->completeUrl()),
     		'data'			=> method_exists($this, 'formData') ? $this->formData() : null,
@@ -34,13 +39,14 @@ trait CrudTrait {
 	 *
 	 * @return \Illuminate\Http\Response
 	 */
-	public function create()
+	public function createView()
 	{
 		
 		$view = [
 			'title'			=> $this->title,
 			'subtitle'		=> $this->subtitle,
 			'folder'		=> $this->folder ?? '',
+            'generateFolderName' => $this->generateFolderName(),
 			'data'			=> method_exists($this, 'formData') ? $this->formData() : null,
 			'form'			=> $this->generateViewName('form'),
 			'url'			=> [
@@ -48,7 +54,7 @@ trait CrudTrait {
 			],
 		];
 
-		return view($this->generateViewName(__FUNCTION__))->with($view);
+		return view($this->generateViewName('create'))->with($view);
 	}
 
 	/**
@@ -82,6 +88,7 @@ trait CrudTrait {
 				$response           = [
 					'status'            => true,
 					'msg'               => 'Data Saved.',
+					'data'              => $model,
 				];
 				return response()->json($response);
 			}else{
@@ -150,6 +157,7 @@ trait CrudTrait {
 			'title'			=> $this->title,
 			'subtitle'		=> $this->subtitle,
 			'folder'		=> $this->folder ?? '',
+            'generateFolderName' => $this->generateFolderName(),
 			'id'			=> $id,
 			'item'			=> method_exists($this, 'customItemEdit') ? $this->customItemEdit($model) : $model,
 			'data'			=> method_exists($this, 'formData') ? $this->formData() : null,

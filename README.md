@@ -1,7 +1,7 @@
-# BOILERPLATE-KUNCIKARYA
+# BEKENDARA - Kelola Armada Tanpa Ribet
 
 ## Deskripsi
-Boilerplate ini dibangun menggunakan Laravel 7.x dan telah dioptimalkan secara mendalam untuk menjadi pondasi aplikasi web skala Enterprise (ERP, CRM, Admin Panel). Fokus utama boilerplate ini adalah pada performa, keamanan (Standard Security), dan kemudahan pengembangan (High Developer Experience).
+Bekendara adalah platform operasional rental dan armada kendaraan yang dioptimalkan secara mendalam untuk menjadi pondasi aplikasi web skala Enterprise (ERP, CRM, Admin Panel). Fokus utama Bekendara adalah pada performa, keamanan (Standard Security), dan kemudahan pengembangan (High Developer Experience).
 
 ## Fitur Unggulan (Pro-Level)
 
